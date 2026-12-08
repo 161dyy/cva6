@@ -1,6 +1,6 @@
 # PR #3686 verification record
 
-RTL commit: `951c41ae7345ab238ba8e54a67b18313dda59829`
+PR RTL commit: `82e50a9f5f7af3846eba93878f6411239a4318fa` (same RTL tree as local tested commit `951c41ae7345ab238ba8e54a67b18313dda59829`)
 Base: `upstream/main` at `58429edca5a3aefe9496ee814cdf8d6234dff618`
 Toolchain: Verilator 5.052; GCC 12.4.0.
 
