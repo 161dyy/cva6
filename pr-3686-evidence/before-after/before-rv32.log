@@ -1,0 +1,31 @@
+CHECK XLEN=32 kind=2 threshold=80001000 value=80000800 expected=0 actual=1
+FAIL: threshold=80001000 address=80000800 actual=1 expected=0
+CHECK XLEN=32 kind=2 threshold=80001000 value=80001000 expected=1 actual=1
+CHECK XLEN=32 kind=2 threshold=80001000 value=80002000 expected=1 actual=0
+FAIL: threshold=80001000 address=80002000 actual=0 expected=1
+CHECK XLEN=32 kind=3 threshold=80001000 value=80000800 expected=1 actual=0
+FAIL: threshold=80001000 address=80000800 actual=0 expected=1
+CHECK XLEN=32 kind=3 threshold=80001000 value=80001000 expected=0 actual=0
+CHECK XLEN=32 kind=3 threshold=80001000 value=80002000 expected=0 actual=1
+FAIL: threshold=80001000 address=80002000 actual=1 expected=0
+CHECK XLEN=32 kind=2 threshold=80000000 value=7fffffff expected=0 actual=1
+FAIL: threshold=80000000 address=7fffffff actual=1 expected=0
+CHECK XLEN=32 kind=2 threshold=80000000 value=80000000 expected=1 actual=1
+CHECK XLEN=32 kind=3 threshold=80000000 value=7fffffff expected=1 actual=0
+FAIL: threshold=80000000 address=7fffffff actual=0 expected=1
+CHECK XLEN=32 kind=3 threshold=80000000 value=80000000 expected=0 actual=0
+CHECK XLEN=32 kind=2 threshold=00000000 value=00000000 expected=1 actual=1
+CHECK XLEN=32 kind=3 threshold=00000000 value=00000000 expected=0 actual=0
+CHECK XLEN=32 kind=3 threshold=00000000 value=00000001 expected=0 actual=1
+FAIL: threshold=00000000 address=00000001 actual=1 expected=0
+CHECK XLEN=32 kind=2 threshold=ffffffff value=fffffffe expected=0 actual=1
+FAIL: threshold=ffffffff address=fffffffe actual=1 expected=0
+CHECK XLEN=32 kind=2 threshold=ffffffff value=ffffffff expected=1 actual=1
+CHECK XLEN=32 kind=3 threshold=ffffffff value=fffffffe expected=1 actual=0
+FAIL: threshold=ffffffff address=fffffffe actual=0 expected=1
+CHECK XLEN=32 kind=3 threshold=ffffffff value=ffffffff expected=0 actual=0
+CHECK XLEN=32 kind=0 threshold=80001000 value=80000800 expected=0 actual=0
+CHECK XLEN=32 kind=0 threshold=80001000 value=80001000 expected=1 actual=1
+[860] %Fatal: trigger_match_ge_lt_test.sv:125: Assertion failed in trigger_match_ge_lt_test: 9 ge/lt comparisons failed
+%Error: /home/eda/riscv-cpu/cva6-issue-3673-evidence/before-after/trigger_match_ge_lt_test.sv:125: Verilog $stop
+Aborting...

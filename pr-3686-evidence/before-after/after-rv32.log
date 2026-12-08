@@ -1,0 +1,24 @@
+CHECK XLEN=32 kind=2 threshold=80001000 value=80000800 expected=0 actual=0
+CHECK XLEN=32 kind=2 threshold=80001000 value=80001000 expected=1 actual=1
+CHECK XLEN=32 kind=2 threshold=80001000 value=80002000 expected=1 actual=1
+CHECK XLEN=32 kind=3 threshold=80001000 value=80000800 expected=1 actual=1
+CHECK XLEN=32 kind=3 threshold=80001000 value=80001000 expected=0 actual=0
+CHECK XLEN=32 kind=3 threshold=80001000 value=80002000 expected=0 actual=0
+CHECK XLEN=32 kind=2 threshold=80000000 value=7fffffff expected=0 actual=0
+CHECK XLEN=32 kind=2 threshold=80000000 value=80000000 expected=1 actual=1
+CHECK XLEN=32 kind=3 threshold=80000000 value=7fffffff expected=1 actual=1
+CHECK XLEN=32 kind=3 threshold=80000000 value=80000000 expected=0 actual=0
+CHECK XLEN=32 kind=2 threshold=00000000 value=00000000 expected=1 actual=1
+CHECK XLEN=32 kind=3 threshold=00000000 value=00000000 expected=0 actual=0
+CHECK XLEN=32 kind=3 threshold=00000000 value=00000001 expected=0 actual=0
+CHECK XLEN=32 kind=2 threshold=ffffffff value=fffffffe expected=0 actual=0
+CHECK XLEN=32 kind=2 threshold=ffffffff value=ffffffff expected=1 actual=1
+CHECK XLEN=32 kind=3 threshold=ffffffff value=fffffffe expected=1 actual=1
+CHECK XLEN=32 kind=3 threshold=ffffffff value=ffffffff expected=0 actual=0
+CHECK XLEN=32 kind=0 threshold=80001000 value=80000800 expected=0 actual=0
+CHECK XLEN=32 kind=0 threshold=80001000 value=80001000 expected=1 actual=1
+PASS: mcontrol6 ge/lt compare against tdata2
+- /home/eda/riscv-cpu/cva6-issue-3673-evidence/before-after/trigger_match_ge_lt_test.sv:127: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 860ps; walltime 0.000 s; speed 12.387 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 2 MB

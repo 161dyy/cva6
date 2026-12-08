@@ -1,0 +1,7 @@
+Base: 58429edca5a3aefe9496ee814cdf8d6234dff618
+PR: 82e50a9f5f7af3846eba93878f6411239a4318fa
+before-rv64: checks=19 failures=9 exit=1 EXPECTED
+before-rv32: checks=19 failures=9 exit=1 EXPECTED
+after-rv64: checks=19 failures=0 exit=0 EXPECTED
+after-rv32: checks=19 failures=0 exit=0 EXPECTED
+OVERALL: PASS (expected failures before; passes after)
